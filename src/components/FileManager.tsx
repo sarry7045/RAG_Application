@@ -134,7 +134,7 @@ const FileManager: React.FC = () => {
       )}
 
       {/* File List */}
-      <div className="space-y-2 max-h-96 overflow-y-auto">
+      <div className="space-y-2 max-h-96 overflow-y-auto scrollbar-hide">
         <AnimatePresence>
           {files.map((file) => {
             const Icon = getFileIcon(file.type);

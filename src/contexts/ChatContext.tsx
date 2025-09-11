@@ -12,6 +12,7 @@ export interface Chat {
   title: string;
   messages: Message[];
   persona: string;
+  selectedFileIds: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -27,6 +28,7 @@ interface ChatContextType {
   setCurrentPersona: (persona: string) => void;
   addMessage: (chatId: string, message: Omit<Message, 'id' | 'timestamp'>) => void;
   getCurrentChat: () => Chat | null;
+  getCurrentChatFiles: () => string[];
 }
 
 const ChatContext = createContext<ChatContextType | undefined>(undefined);
@@ -92,6 +94,11 @@ export const ChatProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     return chats.find(chat => chat.id === currentChatId) || null;
   };
 
+  const getCurrentChatFiles = () => {
+    const currentChat = getCurrentChat();
+    return currentChat?.selectedFileIds || [];
+  };
+
   return (
     <ChatContext.Provider value={{
       chats,
@@ -104,6 +111,7 @@ export const ChatProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setCurrentPersona,
       addMessage,
       getCurrentChat,
+      getCurrentChatFiles,
     }}>
       {children}
     </ChatContext.Provider>

@@ -1,0 +1,66 @@
+You are tasked with building a modern RAG (Retrieval-Augmented Generation) chat application with the following detailed requirements:
+
+**Features**:
+1. Implement all possible features commonly used in industry-standard RAG chat applications.
+2. Include multiple tabs in the left sidebar for easy navigation between different sections.
+3. Allow users to select a persona for chat responses, ensuring personalized and contextual interactions.
+4. Store chat history in the left sidebar, enabling users to collapse and hide previous conversations.
+5. Enable continuous chat functionality, allowing users to pick up from where they left off in previous chats.
+6. Provide an interface to manage chat workspace, including settings and customization options.
+7. Implement live typing suggestions sourced from the internet, providing word/sentence predictions related to user input.
+8. Add features for chat sharing, allowing users to share entire chat histories without losing any data.
+9. Create one tab in left sidebar for file selection, enabling users to choose multiple files for contextual chat interactions and add one + Icon to Redirect this Tab for File Selection.
+
+**Design**:
+- Ensure a modern look with dark theme, smooth animations, and best hover effects throughout the entire application.
+- Utilize 100% width of the screen for the application’s interface.
+
+**Tech Stack**:
+- **Frontend**: ReactJS with JavaScript for building the user interface.
+- **Styling**: Tailwind CSS for creating responsive and visually appealing designs.
+- **API Calls**: Axios for handling API requests if needed.
+- **Animations**: Use Framer Motion and React Spring for intricate animations and smooth transitions.
+
+Please review the requirements thoroughly and start building the application accordingly.
+
+
+
+1) Share Chat Not Working
+2) Confirm Before Deleting the Chats
+3) Clear Button Not working in File Management
+4) After Selecting all , show the Unselect All Files , then Unselect Also	
+5) Make Left Sidebar Scrollbar, (Currently i cannot scroll the contents)
+
+1) Confirm Before Deleting the Chats - Add One Good Modal to ask before deleting the chat ----
+2) Clear All Uploaded Files is Not working in File Management
+3) Keep the Left Sidebar Scrollable but hide the Scrollbar from it, It's not looking Good
+4) Add Some Good and Related Background to Chat based on Persona
+
+
+
+
+
+
+
+
+
+
+I am Going to Build one RAG Chat Application, So based on that You have to Build one Modern Looking Chat Application with all the Possible Functionality of RAG Chat Application, in Detail Requirements Mentioned Below in Double Quotes
+
+""Features I need in Chat App
+1) Put All Possible Features of Chat Application which are use in Industries
+2) Multiple Tabs in Left Sidebar
+3) Persona Based Response (User can Select the Persona for chat)
+4) Chat History Store in Left Sidebar (We can collapse and hide)
+5) Continues chat feature with Previous chats
+6) We can Manage chat workspace
+6) Live typing word/sentence suggestions for Related to there word/sentence from Internet
+8) Chat Sharing features without missing any chat data
+9) One Tab is for Selection of Files for Chat, Basically we can Select multiple files to chat with there context
+
+With Modern Look, dark Theme, and Smooth Animation and Best Hover Effects in whole Application and use 100% width of Screen for Application.
+
+
+Tech Stack : ReactJS with JavaScript , Tailwind for UI, Axios for API Call, Animation: Framer Motion, React Spring""
+
+Proper Review my Requirement and Build the Application

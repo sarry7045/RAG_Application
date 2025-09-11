@@ -15,6 +15,7 @@ import ChatHistory from './ChatHistory';
 import PersonaSelector from './PersonaSelector';
 import FileManager from './FileManager';
 import SettingsPanel from './SettingsPanel';
+import FileSelectionModal from './FileSelectionModal';
 import { useChat } from '../contexts/ChatContext';
 
 type TabType = 'chats' | 'personas' | 'files' | 'settings';
@@ -22,20 +23,26 @@ type TabType = 'chats' | 'personas' | 'files' | 'settings';
 const Sidebar: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabType>('chats');
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [showFileSelectionModal, setShowFileSelectionModal] = useState(false);
   const { addChat, setCurrentChatId, currentPersona } = useChat();
 
   const tabs = [
     { id: 'chats' as TabType, icon: MessageSquare, label: 'Chats' },
     { id: 'personas' as TabType, icon: User, label: 'Personas' },
     { id: 'files' as TabType, icon: FileText, label: 'Files' },
-    { id: 'settings' as TabType, icon: Settings, label: 'Settings' },
+    // { id: 'settings' as TabType, icon: Settings, label: 'Settings' },
   ];
 
   const handleNewChat = () => {
+    setShowFileSelectionModal(true);
+  };
+
+  const handleStartChatWithFiles = (selectedFileIds: string[]) => {
     const chatId = addChat({
       title: 'New Chat',
       messages: [],
       persona: currentPersona,
+      selectedFileIds,
     });
     setCurrentChatId(chatId);
   };
@@ -157,7 +164,7 @@ const Sidebar: React.FC = () => {
       {/* Files Tab Redirect Button */}
       {activeTab === 'files' && (
         <div className="p-2">
-          <motion.button
+          {/* <motion.button
             onClick={() => setActiveTab('files')}
             className="w-full flex items-center justify-center space-x-2 p-3 bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-500 hover:to-teal-500 rounded-lg font-medium transition-all duration-200"
             whileHover={{ scale: 1.02 }}
@@ -173,11 +180,11 @@ const Sidebar: React.FC = () => {
                   exit="collapsed"
                   transition={{ duration: 0.2 }}
                 >
-                  Add Files
+                  Add Files Below
                 </motion.span>
               )}
             </AnimatePresence>
-          </motion.button>
+          </motion.button> */}
         </div>
       )}
 
@@ -202,6 +209,13 @@ const Sidebar: React.FC = () => {
           )}
         </AnimatePresence>
       </div>
+
+      {/* File Selection Modal */}
+      <FileSelectionModal
+        isOpen={showFileSelectionModal}
+        onClose={() => setShowFileSelectionModal(false)}
+        onStartChat={handleStartChatWithFiles}
+      />
     </motion.div>
   );
 };
